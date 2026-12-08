@@ -15,10 +15,28 @@ provider_stream_id,external_xmltv_id,provider_name,source
 
 The supported sources are `us`, `ca`, and `gb`, corresponding to `epg-us.xml.gz`, `epg-ca.xml.gz`, and `epg-gb.xml.gz`. The app reads the generated `epg/mappings.json` at runtime, so mapping changes do not require an APK rebuild or version update. A push to `epg/mappings.csv` automatically rebuilds the small per-channel EPG files.
 
-Latest release: v1.4.17
+Latest release: v1.4.20
 
 Downloader APK link:
 `https://dvinesky.github.io/DVUSIPTV-Releases/DVUSIPTV.apk`
+
+Detailed user guide:
+[USER_GUIDE.md](USER_GUIDE.md)
+
+v1.4.20 notes:
+- Added Random Movie on the Movies screen with a category picker so you can play a random movie from All Movies, the current category, or any chosen movie category (for example, Horror or Comedy).
+- Added an in-player Next Random button during Random Movie playback to roll another non-repeating movie from the same category.
+- Fixed accidental auto-favoriting on TV boxes by focusing Play Movie / Resume Movie on Movie Details and Seasons/Episodes on Series Details instead of Add Favorite.
+- Fixed mobile and touch fullscreen playback so Exit Player and Android system bars stay hidden during playback and appear only when tapping the video.
+- Fixed exact cross-device Cloud Favorites sync with deterministic default group ID mapping, proper re-add revival, custom-group deletion pruning, and serialized background sync.
+
+v1.4.19 notes:
+- Batched SQLite EPG lookups across all channels and restored sports channels and categories in Live TV and Guide.
+
+v1.4.18 notes:
+- Prevented deleted favorites, favorite groups, and Continue Watching items from reappearing after cloud sync.
+- Updated player controls: instant Back exit, 10-second D-pad left/right seek with a dedicated seek timer bar when controls are hidden, +30s/-30s overlay buttons retained, and controls opened on Select.
+- Added in-app APK update installer flow and persisted dismissed update versions.
 
 v1.4.17 notes:
 - Fixed stale EPG schedules & automatic XMLTV expiration refresh: accurately detects when channel schedules expire or have fewer than 4 hours remaining, automatically refreshing in the background.

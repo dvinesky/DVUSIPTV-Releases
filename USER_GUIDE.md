@@ -90,6 +90,7 @@ Both settings preserve the existing behavior when left at their defaults.
 
 - Choose All Movies or a provider movie category.
 - Sort by Newest, Title, Rating, or Watched.
+- Select Random Movie to open the Random Movie category picker and immediately play a random movie from All Movies, your current category, or any chosen movie category (for example, Horror or Comedy).
 - Select a movie to open Movie Details.
 - Hold OK on a movie to open its action menu.
 - Add or remove the movie from Favorites.
@@ -98,18 +99,18 @@ Both settings preserve the existing behavior when left at their defaults.
 
 ### Movie Details
 
-- Play Movie or Resume Movie.
+- Play Movie or Resume Movie (focused by default when Movie Details opens).
 - Play From Beginning when resume data exists.
 - Remove Resume to clear the saved position.
 - Mark Watched.
-- Add or remove the movie from Favorites.
+- Add or remove the movie from Favorites (press Left from Play Movie on a D-pad).
 - View available metadata such as rating, year, duration, cast, director, format, IMDb, TMDb, and trailer availability.
 
 ## Series
 
 - Choose All Series or a provider series category.
 - Sort by Newest, Title, Rating, or Watched.
-- Select a series to open its seasons and episodes.
+- Select a series to open its seasons and episodes (seasons/episodes are focused by default rather than Add Favorite).
 - Hold OK on a series to open its action menu.
 - Add or remove the series from Favorites.
 - Add the series to a Favorite Group.
@@ -154,18 +155,20 @@ The physical microphone button on a remote is controlled by Android TV or Google
 
 Tap the video or press OK to show the player controls.
 
-- On a D-pad, left/right seeks 30 seconds when the controls are hidden. When the controls are visible, left/right moves between available options.
+- On a D-pad, left/right seeks 10 seconds with an on-screen seek timer bar when the controls are hidden. When the controls are visible, left/right moves between available options.
 - Press Select/OK to show the controls and select the focused option. For movies and series, Play/Pause is the first option.
+- On touch and mobile devices, Exit Player and Android system navigation bars stay hidden during fullscreen playback and appear when you tap the video.
 - Up/Down changes Live TV channels when the player controls are not open.
 - Play or Pause.
-- Rewind 30 seconds for movies, series, and catch-up playback.
-- Forward 30 seconds for movies, series, and catch-up playback.
+- Rewind 30 seconds for movies, series, and catch-up playback in the player overlay.
+- Forward 30 seconds for movies, series, and catch-up playback in the player overlay.
+- Next Random: when playing a Random Movie, jumps directly to another non-repeating movie from the same category.
 - Previous channel or Next episode when available.
 - Retry the stream.
 - Audio: volume, mute, audio boost, and available audio tracks.
 - Picture: Fit, Fill, or Zoom.
 - Captions: select or disable available subtitle tracks.
-- Back: leave the player and return to the previous screen.
+- Back: immediately leave the player and return to the previous screen.
 
 ### Live Menu
 
@@ -317,6 +320,36 @@ Diagnostics can show:
 - Playback failure history.
 - Provider health checks for Live TV, Movies, and Series APIs.
 
+### v1.4.20 changes
+
+- Added Random Movie on the Movies screen with a category picker so you can play a random movie from All Movies, the current category, or any chosen movie category.
+- Added an in-player Next Random button during Random Movie playback to roll another non-repeating movie in the same category.
+- Fixed accidental auto-favoriting on TV boxes by focusing Play/Resume Movie on Movie Details and Seasons/Episodes on Series Details instead of Add Favorite.
+- Updated mobile and touch fullscreen playback so Exit Player and Android system bars stay hidden until the screen is tapped.
+- Fixed exact cross-device Cloud Favorites sync (deterministic default group ID mapping, proper re-add revival, custom-group deletion pruning, and serialized sync workers).
+
+### v1.4.19 changes
+
+- Batched SQLite EPG lookups across all channels and restored sports channels and categories in Live TV and Guide.
+
+### v1.4.18 changes
+
+- Prevented deleted favorites, favorite groups, and Continue Watching items from reappearing after cloud sync.
+- Updated player controls: instant Back exit, 10-second D-pad left/right seek with a dedicated seek timer bar when controls are hidden, +30s/-30s overlay buttons retained, and controls opened on Select.
+- Added in-app APK update installer flow and persisted dismissed update versions.
+
+### v1.4.17 changes
+
+- Fixed stale EPG schedules with automatic XMLTV expiration refresh, removed invalid Upcoming fallbacks for ended broadcasts, added real-time EPG updates, and unified UTC/epoch timestamp parsing.
+
+### v1.4.16 changes
+
+- Seeded full live channel catalogs into SQLite, fixed stale XMLTV EPG caching, eliminated main-thread sorting/filtering freezes, and added Live TV & Guide program preview footers.
+
+### v1.4.15 changes
+
+- Added SQLite-backed EPG and stream caching, isolated Live TV and Sports category persistence, dedicated Sports Home card, VOD backdrops and ratings, and improved cloud sync throttling.
+
 ### v1.4.14 changes
 
 - Media player left/right behavior depends on the overlay state: with the overlay hidden, left/right seeks 30 seconds; with the overlay visible, left/right moves focus between controls.
@@ -349,4 +382,3 @@ Diagnostics can show:
 - Series Refresh: refreshes series data.
 - Multiview Refresh: refreshes Multiview channel data.
 - Settings > Refresh All Content: refreshes the complete provider catalog and can take substantially longer.
-
