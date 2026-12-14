@@ -15,13 +15,18 @@ provider_stream_id,external_xmltv_id,provider_name,source
 
 The supported sources are `us`, `ca`, and `gb`, corresponding to `epg-us.xml.gz`, `epg-ca.xml.gz`, and `epg-gb.xml.gz`. The app reads the generated `epg/mappings.json` at runtime, so mapping changes do not require an APK rebuild or version update. A push to `epg/mappings.csv` automatically rebuilds the small per-channel EPG files.
 
-Latest release: v1.4.20
+Latest release: v1.4.21
 
 Downloader APK link:
 `https://dvinesky.github.io/DVUSIPTV-Releases/DVUSIPTV.apk`
 
 Detailed user guide:
 [USER_GUIDE.md](USER_GUIDE.md)
+
+v1.4.21 notes:
+- Fixed movies and episodes restarting from the beginning after buffering, network drops, premature stream ends, or Retry by preserving the current playback/seek timestamp across all retries and URL failover.
+- Coalesced rapid fast-forward and rewind presses so scrubbing updates the seek timer bar immediately and sends one clean seek request to the provider instead of triggering disconnects.
+- Improved VOD playback resilience with longer HTTP timeouts (15s connect / 25s read), progress-aware 25s buffer stall detection, mid-playback retries on the working URL before failover, CBR seeking support, and a 30-second back-buffer for instant rewinds.
 
 v1.4.20 notes:
 - Added Random Movie on the Movies screen with a category picker so you can play a random movie from All Movies, the current category, or any chosen movie category (for example, Horror or Comedy).

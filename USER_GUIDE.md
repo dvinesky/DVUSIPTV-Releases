@@ -320,6 +320,12 @@ Diagnostics can show:
 - Playback failure history.
 - Provider health checks for Live TV, Movies, and Series APIs.
 
+### v1.4.21 changes
+
+- Fixed movies and episodes jumping back to the beginning after buffering, network drops, premature stream ends, or Retry by preserving the current playback and seek position across recovery attempts and URL failover.
+- Debounced rapid fast-forward and rewind inputs so holding or tapping seek updates the timer bar immediately and sends a single clean seek request to the server instead of triggering connection-limit disconnects.
+- Improved VOD streaming resilience with longer HTTP timeouts (15s connect / 25s read), progress-aware 25s buffer stall detection, mid-playback retries on the active URL before host failover, CBR seeking support, and a 30-second in-memory back-buffer for instant rewinds.
+
 ### v1.4.20 changes
 
 - Added Random Movie on the Movies screen with a category picker so you can play a random movie from All Movies, the current category, or any chosen movie category.
