@@ -26,7 +26,7 @@ This guide lists the main screens, controls, and actions available in DVUSIPTV. 
 - Movies: opens movies.
 - Series: opens TV series.
 - Favorites: opens saved favorites and favorite groups.
-- Sports: opens live sports channels and sports categories (including NFL and NASCAR).
+- Sports: opens the Sports Hub with Live Now and Upcoming games, live scores, league tabs, and live sports channels.
 - Search: searches Live TV, movies, and series.
 - Account/profile button: switches between app profiles.
 - Settings: opens app settings.
@@ -86,16 +86,26 @@ Settings > Easy Start contains two optional Guide controls:
 
 Both settings preserve the existing behavior when left at their defaults.
 
+## Sports Hub
+
+The dedicated Sports Hub organizes live games, upcoming matchups, and sports channels into one easy-to-browse screen:
+
+- League tabs across the top let you jump directly to All Sports, NFL, NBA, NHL, MLB, NCAAF, NCAAB, Soccer, MMA/UFC, Racing/NASCAR, Darts, and other available leagues.
+- Live Now and Upcoming sections group active and scheduled games automatically, with live scores and game clocks shown when available.
+- Sports events refresh automatically when you return to the Sports Hub if cached listings are stale, and you can also press Refresh anytime.
+- Select any event or channel to watch immediately, or hold OK for channel actions (Favorites, Multiview, Hide, etc.).
+
 ## Movies
 
-- Choose All Movies or a provider movie category.
-- Sort by Newest, Title, Rating, or Watched.
-- Select Random Movie to open the Random Movie category picker and immediately play a random movie from All Movies, your current category, or any chosen movie category (for example, Horror or Comedy).
-- Select a movie to open Movie Details.
-- Hold OK on a movie to open its action menu.
-- Add or remove the movie from Favorites.
-- Add the movie to a Favorite Group.
-- Play the movie.
+- Choose between three browse layouts anytime using the top-right **View** button (or in **Settings > Movies & Series Layout**):
+  - **Sidebar Grid** (default): persistent left category sidebar, top preview bar showing details for the highlighted movie, and a 5-column poster grid.
+  - **Spotlight Grid**: full-width poster grid with a top Categories button and expanded spotlight preview.
+  - **Cinematic Rows**: Netflix-style hero banner with horizontal curated and category carousels.
+- Choose All Movies or a provider movie category from the sidebar or Categories picker. Press Back while filtered to a category to return quickly to All Movies.
+- Sort by **Newest** (default), **A–Z**, **Rating**, or **Watched**.
+- Select **Random Movie** to open the Random Movie category picker and immediately play a random movie from All Movies, your current category, or any chosen movie category (for example, Horror or Comedy).
+- Select a movie to open the redesigned **Movie Details** screen.
+- Hold OK on a movie to open its action menu (add/remove Favorites, add to a Favorite Group, or play).
 
 ### Movie Details
 
@@ -104,26 +114,28 @@ Both settings preserve the existing behavior when left at their defaults.
 - Remove Resume to clear the saved position.
 - Mark Watched.
 - Add or remove the movie from Favorites (press Left from Play Movie on a D-pad).
-- View available metadata such as rating, year, duration, cast, director, format, IMDb, TMDb, and trailer availability.
+- View cinematic backdrop artwork and available metadata such as rating, year, duration, cast, director, format, IMDb, TMDb, and trailer availability.
 
 ## Series
 
-- Choose All Series or a provider series category.
-- Sort by Newest, Title, Rating, or Watched.
-- Select a series to open its seasons and episodes (seasons/episodes are focused by default rather than Add Favorite).
-- Hold OK on a series to open its action menu.
-- Add or remove the series from Favorites.
-- Add the series to a Favorite Group.
+- Choose between the same three browse layouts (**Sidebar Grid**, **Spotlight Grid**, or **Cinematic Rows**) using the top-right **View** button or **Settings > Movies & Series Layout**.
+- Choose All Series or a provider series category on the left sidebar (or Categories picker). Press Back while filtered to a category to return quickly to All Series.
+- Sort by **Newest** (default), **A–Z**, **Rating**, or **Watched**.
+- Highlighting any show updates the top preview bar with its rating, year, category, and watch progress.
+- Select a series to open the redesigned **Series Details** screen (seasons and episodes are focused by default rather than Add Favorite).
+- Hold OK on a series to open its action menu (add/remove Favorites or add to a Favorite Group).
 
-### Series episodes
+### Series Details & Episodes
 
-Hold OK on an episode to open these actions where available:
-
-- Play.
-- Play From Beginning.
-- Play Next Unwatched.
-- Clear Resume.
-- Mark Watched or Mark Unwatched.
+- Use Left/Right on the Seasons row to switch between seasons, then press Down to browse episodes.
+- Select any episode to play it, or use **Play First / Next** to start or resume automatically.
+- When **Auto-Play Next Episode** is enabled in Settings, finishing an episode shows a brief countdown and seamlessly advances to the next episode.
+- Hold OK on an episode to open these actions where available:
+  - Play.
+  - Play From Beginning.
+  - Play Next Unwatched.
+  - Clear Resume.
+  - Mark Watched or Mark Unwatched.
 
 ## Favorites
 
@@ -254,6 +266,11 @@ DVUS Cloud is optional. The app continues to work with local storage when no clo
 
 The All Channels category remains fixed. Other available Live TV and Guide categories can be reordered from the category action menu using the D-pad. Favorites and the NFL category follow the app's fixed category rules where applicable.
 
+### Movies & Series Layout
+
+- Choose your preferred default browse layout for both Movies and Series: **Sidebar Grid**, **Spotlight Grid**, or **Cinematic Rows**.
+- You can also cycle layouts anytime directly from the top-right **View** button on the Movies or Series screen.
+
 ### Home Favorites
 
 Choose which Favorite Group appears as a Home screen row.
@@ -319,6 +336,13 @@ Diagnostics can show:
 - Buffer state, codec, resolution, bitrate, and dropped frames.
 - Playback failure history.
 - Provider health checks for Live TV, Movies, and Series APIs.
+
+### v2.0.0 changes
+
+- **Redesigned Movies & Series experience:** Added three selectable browse layouts — **Sidebar Grid** (default), **Spotlight Grid**, and **Cinematic Rows** — switchable anytime from the top-right **View** button or **Settings > Movies & Series Layout**, along with redesigned **Movie Details** and **Series Details** screens.
+- **Brand-new Sports Hub:** Dedicated Sports Hub with **Live Now** and **Upcoming** sections, league tabs (`All`, `NFL`, `NBA`, `NHL`, `MLB`, `NCAAF`, `NCAAB`, `Soccer`, `MMA/UFC`, `Racing/NASCAR`, `Darts`, and more), live ESPN scores/clocks, and automatic refresh when returning to Sports.
+- **SQLite catalog & EPG speed overhaul:** Moved Live TV, Movies, Series, and EPG schedules onto indexed SQLite queries (Room v9) with streaming XMLTV parsing and background EPG pre-warming — eliminating slow loads and out-of-memory crashes on low-RAM Android TV and Fire TV boxes while ensuring Series defaults cleanly to **Newest** even on upgraded devices.
+- **Fixed Auto-Play Next Episode:** Resolved the "Preparing playback" hang when auto-advancing between episodes after the Series UI redesign.
 
 ### v1.4.21 changes
 
@@ -388,3 +412,4 @@ Diagnostics can show:
 - Series Refresh: refreshes series data.
 - Multiview Refresh: refreshes Multiview channel data.
 - Settings > Refresh All Content: refreshes the complete provider catalog and can take substantially longer.
+

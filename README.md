@@ -15,13 +15,21 @@ provider_stream_id,external_xmltv_id,provider_name,source
 
 The supported sources are `us`, `ca`, and `gb`, corresponding to `epg-us.xml.gz`, `epg-ca.xml.gz`, and `epg-gb.xml.gz`. The app reads the generated `epg/mappings.json` at runtime, so mapping changes do not require an APK rebuild or version update. A push to `epg/mappings.csv` automatically rebuilds the small per-channel EPG files.
 
-Latest release: v1.4.21
+Latest release: v2.0.0
 
 Downloader APK link:
 `https://dvinesky.github.io/DVUSIPTV-Releases/DVUSIPTV.apk`
 
 Detailed user guide:
 [USER_GUIDE.md](USER_GUIDE.md)
+
+v2.0.0 notes:
+- Redesigned Movies and Series screens with 3 selectable browse layouts — Sidebar Grid (default), Spotlight Grid, and Cinematic Rows (Netflix-style hero & carousels). Switch layouts anytime from the top-right View button or in Settings > Movies & Series Layout.
+- Redesigned Movie Details and Series Details screens with cinematic backdrops, rating/year/genre badges, clearer Season tabs, and improved episode browsing.
+- Brand-new Sports Hub with Live Now and Upcoming game cards, live ESPN scores and game clocks, league tabs (All, NFL, NBA, NHL, MLB, NCAAF, NCAAB, Soccer, MMA/UFC, Racing/NASCAR, Darts, and more), and automatic background refresh when returning to Sports.
+- Full SQLite catalog & EPG speed overhaul (Room v9): indexed SQLite storage for Live TV, Movies, Series, and EPG schedules eliminates slow loading and out-of-memory crashes on low-RAM Android TV & Fire TV devices, with instant category/sort queries and automatic Newest-first backfill for upgraded boxes.
+- Faster EPG loading with a streaming single-pass XMLTV parser, batched SQLite schedule lookups, and background EPG pre-warming.
+- Fixed Auto-Play Next Episode stalling on "Preparing playback" after the Series UI redesign.
 
 v1.4.21 notes:
 - Fixed movies and episodes restarting from the beginning after buffering, network drops, premature stream ends, or Retry by preserving the current playback/seek timestamp across all retries and URL failover.
