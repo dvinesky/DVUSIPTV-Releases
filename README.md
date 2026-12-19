@@ -15,13 +15,17 @@ provider_stream_id,external_xmltv_id,provider_name,source
 
 The supported sources are `us`, `ca`, and `gb`, corresponding to `epg-us.xml.gz`, `epg-ca.xml.gz`, and `epg-gb.xml.gz`. The app reads the generated `epg/mappings.json` at runtime, so mapping changes do not require an APK rebuild or version update. A push to `epg/mappings.csv` automatically rebuilds the small per-channel EPG files.
 
-Latest release: v2.0.0
+Latest release: v2.0.1
 
 Downloader APK link:
 `https://dvinesky.github.io/DVUSIPTV-Releases/DVUSIPTV.apk`
 
 Detailed user guide:
 [USER_GUIDE.md](USER_GUIDE.md)
+
+v2.0.1 notes:
+- Fixed intermittent crashes (`SQLITE_BUSY` database lock) when opening Sports and selecting live channels while catalog refresh, EPG updates, and background cloud sync ran simultaneously.
+- Unified the SQLite database and app container into a single shared process instance with a 30-second WAL busy timeout, and chunked XMLTV guide writes into short transactions so background guide updates never interrupt playback.
 
 v2.0.0 notes:
 - Redesigned Movies and Series screens with 3 selectable browse layouts — Sidebar Grid (default), Spotlight Grid, and Cinematic Rows (Netflix-style hero & carousels). Switch layouts anytime from the top-right View button or in Settings > Movies & Series Layout.
