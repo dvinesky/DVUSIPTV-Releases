@@ -1,10 +1,11 @@
-import gzip
 import csv
+import gzip
 import json
 import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from xml.etree.ElementTree import iterparse
 
@@ -16,9 +17,15 @@ OUTPUT = ROOT / "epg" / "channels"
 CHANNEL_INDEX_OUTPUT = ROOT / "epg" / "source-channels"
 XMLTV_TIME = re.compile(r"^(\d{14})(?:\s*([+-]\d{4}|Z))?.*$")
 SOURCES = {
-    "us": "https://iptv-epg.org/files/epg-us.xml.gz",
-    "ca": "https://iptv-epg.org/files/epg-ca.xml.gz",
-    "gb": "https://iptv-epg.org/files/epg-gb.xml.gz",
+    "us": ["https://iptv-epg.org/files/epg-us.xml.gz"],
+    "ca": ["https://iptv-epg.org/files/epg-ca.xml.gz"],
+    "gb": [
+        "https://iptv-epg.org/files/epg-uk.xml.gz",
+        "https://iptv-epg.org/files/epg-gb.xml.gz",
+    ],
+}
+SOURCE_ALIASES = {
+    "uk": "gb",
 }
 
 
@@ -37,6 +44,19 @@ def parse_time(value):
     return int(local.replace(tzinfo=tz).timestamp())
 
 
+def open_source_with_fallback(source_name, urls):
+    last_error = None
+    for url in urls:
+        print(f"Downloading {source_name.upper()} EPG source from {url}")
+        request = Request(url, headers={"User-Agent": "DVUSIPTV-EPG-builder/1.0"})
+        try:
+            return urlopen(request, timeout=180), url
+        except (HTTPError, URLError, OSError) as exc:
+            print(f"Warning: failed to download {url}: {exc}", file=sys.stderr)
+            last_error = exc
+    raise last_error
+
+
 def main():
     mappings = {}
     with MAPPINGS_CSV.open(newline="", encoding="utf-8") as mapping_file:
@@ -50,10 +70,12 @@ def main():
             stream_id = row["provider_stream_id"].strip()
             if not stream_id.isdigit():
                 raise ValueError(f"Invalid provider_stream_id at line {line_number}: {stream_id}")
+            raw_source = row["source"].strip().lower()
+            normalized_source = SOURCE_ALIASES.get(raw_source, raw_source)
             mappings[stream_id] = {
                 "provider_name": row["provider_name"].strip(),
                 "external_xmltv_id": row["external_xmltv_id"].strip(),
-                "source": row["source"].strip().lower(),
+                "source": normalized_source,
             }
     MAPPINGS.write_text(
         json.dumps(dict(sorted(mappings.items(), key=lambda item: int(item[0]))), indent=2) + "\n",
@@ -63,16 +85,30 @@ def main():
     start_window = int((now - timedelta(hours=12)).timestamp())
     end_window = int((now + timedelta(days=3)).timestamp())
     entries = {stream_id: [] for stream_id in mappings}
+    updated_sources = set()
 
-    for source_name, source_url in SOURCES.items():
+    for source_name, source_urls in SOURCES.items():
         wanted = {}
         for stream_id, item in mappings.items():
             if item["source"] == source_name:
                 wanted.setdefault(item["external_xmltv_id"], []).append(stream_id)
-        print(f"Downloading {source_name.upper()} EPG source")
+        try:
+            response, used_url = open_source_with_fallback(source_name, source_urls)
+        except Exception as exc:
+            if not wanted:
+                print(
+                    f"Warning: skipping optional unmapped source {source_name.upper()} after error: {exc}",
+                    file=sys.stderr,
+                )
+                continue
+            print(
+                f"Warning: keeping existing channel files for {source_name.upper()} after download error: {exc}",
+                file=sys.stderr,
+            )
+            continue
+
         channel_index = []
-        request = Request(source_url, headers={"User-Agent": "DVUSIPTV-EPG-builder/1.0"})
-        with urlopen(request, timeout=180) as response:
+        with response:
             with gzip.GzipFile(fileobj=response) as source:
                 for event, element in iterparse(source, events=("end",)):
                     if element.tag == "channel":
@@ -112,11 +148,18 @@ def main():
         (CHANNEL_INDEX_OUTPUT / f"{source_name}.json").write_text(
             json.dumps(channel_index, separators=(",", ":")), encoding="utf-8"
         )
-        print(f"{source_name}: {len(channel_index)} EPG channels indexed")
+        updated_sources.add(source_name)
+        print(f"{source_name}: {len(channel_index)} EPG channels indexed ({used_url})")
+
+    if not updated_sources:
+        raise RuntimeError("All EPG sources failed to download")
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    for stream_id, programs in entries.items():
-        programs.sort(key=lambda item: int(item["start_timestamp"]))
+    for stream_id, item in mappings.items():
+        if item["source"] not in updated_sources:
+            continue
+        programs = entries[stream_id]
+        programs.sort(key=lambda program: int(program["start_timestamp"]))
         (OUTPUT / f"{stream_id}.json").write_text(json.dumps(programs, separators=(",", ":")), encoding="utf-8")
         print(f"{stream_id}: {len(programs)} programs")
 
