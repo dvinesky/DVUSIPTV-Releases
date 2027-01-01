@@ -83,7 +83,7 @@ def main():
     )
     now = datetime.now(timezone.utc)
     start_window = int((now - timedelta(hours=12)).timestamp())
-    end_window = int((now + timedelta(days=3)).timestamp())
+    end_window = int((now + timedelta(days=8)).timestamp())
     entries = {stream_id: [] for stream_id in mappings}
     updated_sources = set()
 
