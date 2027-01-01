@@ -13,15 +13,21 @@ provider_stream_id,external_xmltv_id,provider_name,source
 123456,SomeCanadianChannel.ca,USA Example Canada,ca
 ```
 
-The supported sources are `us`, `ca`, and `gb`, corresponding to `epg-us.xml.gz`, `epg-ca.xml.gz`, and `epg-gb.xml.gz`. The app reads the generated `epg/mappings.json` at runtime, so mapping changes do not require an APK rebuild or version update. A push to `epg/mappings.csv` automatically rebuilds the small per-channel EPG files.
+The supported sources are `us`, `ca`, and `gb`, corresponding to `epg-us.xml.gz`, `epg-ca.xml.gz`, and `epg-uk.xml.gz` (with `epg-gb.xml.gz` fallback). The app reads the generated `epg/mappings.json` at runtime, so mapping changes do not require an APK rebuild or version update. A push to `epg/mappings.csv` automatically rebuilds the small per-channel EPG files.
 
-Latest release: v2.0.1
+Latest release: v2.0.2
 
 Downloader APK link:
 `https://dvinesky.github.io/DVUSIPTV-Releases/DVUSIPTV.apk`
 
 Detailed user guide:
 [USER_GUIDE.md](USER_GUIDE.md)
+
+v2.0.2 notes:
+- **Local Channels by US State:** Unified all US local broadcast categories (ABC, CBS, FOX, NBC, CW, PBS, MyNetworkTV) under `Local Channels` with a D-pad-friendly horizontal State Picker Bar in Live TV and TV Guide, per-state `Local • <State>` filters in Multi-View, automatic home-state memory, and callsign-based disambiguation for duplicate US city names.
+- **Sports-first Multi-View picker:** Redesigned the Multi-View channel picker with `Sports` (live games, scores, league tabs, and watchable feeds), `Favorites`, `Categories`, and `Search` tabs, plus 1-click **Fill Live Games** and auto-advance across empty tiles.
+- **Configurable auto-refresh intervals:** Choose how often Movies & Series refresh automatically (`6`, `12`, `18`, or `24 Hours`; default `12 Hours`) and how often Live TV & Sports refresh automatically (`2`, `4`, `6`, or `12 Hours`; default `6 Hours`) in Settings, plus a **Refresh Live Channels Now** button.
+- **Richer VOD artwork & descriptions:** Automatically enriches missing or placeholder movie/series/episode descriptions (such as bare `S01E01` labels) and missing posters/backdrops from public metadata sources, and automatically fails over broken provider artwork URLs across alternate panel hosts.
 
 v2.0.1 notes:
 - Fixed intermittent crashes (`SQLITE_BUSY` database lock) when opening Sports and selecting live channels while catalog refresh, EPG updates, and background cloud sync ran simultaneously.

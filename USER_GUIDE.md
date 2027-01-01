@@ -43,6 +43,7 @@ This guide lists the main screens, controls, and actions available in DVUSIPTV. 
 - All Channels: shows the complete live channel list.
 - Favorites: shows favorites across favorite groups.
 - Favorite groups: shows channels assigned to a specific group.
+- Local Channels (by US State): groups all US local broadcast affiliates (ABC, CBS, FOX, NBC, CW, PBS, MyNetworkTV) into one category with a horizontal **State Picker Bar** (`All`, `AL`–`WY`, `DC`, `Other`) above the channel list. Press Right from `Local Channels` (or Up from the first channel) to select your state; your chosen state is remembered automatically.
 - Category buttons: filter channels by provider category.
 - A-Z buttons: jump to a channel beginning with that letter when All Channels is selected.
 - Double-press Up quickly from the channel list to focus the A-Z buttons.
@@ -67,7 +68,7 @@ The channel card can also show current program information, catch-up availabilit
 - Move left and right through the timeline to view other times.
 - Move up and down through channels.
 - The red current-time line stays at the current time while the schedule moves underneath it.
-- Use the filter buttons to select All Channels, Favorites, or another available group/category.
+- Use the filter buttons to select All Channels, Favorites, **Local Channels** (with the compact **State Picker Bar** above the guide grid to filter by US state), or another available group/category.
 - Use the Guide Refresh button to refresh guide data.
 - Hold OK on a channel or program to open its action menu.
 - Record Now records the selected current program when supported.
@@ -103,6 +104,7 @@ The dedicated Sports Hub organizes live games, upcoming matchups, and sports cha
   - **Cinematic Rows**: Netflix-style hero banner with horizontal curated and category carousels.
 - Choose All Movies or a provider movie category from the sidebar or Categories picker. Press Back while filtered to a category to return quickly to All Movies.
 - Sort by **Newest** (default), **A–Z**, **Rating**, or **Watched**.
+- Movies refresh automatically in the background based on your **Movies & Series Auto-Refresh** setting (default 12 hours), and missing posters, backdrops, or plot descriptions are filled automatically when available.
 - Select **Random Movie** to open the Random Movie category picker and immediately play a random movie from All Movies, your current category, or any chosen movie category (for example, Horror or Comedy).
 - Select a movie to open the redesigned **Movie Details** screen.
 - Hold OK on a movie to open its action menu (add/remove Favorites, add to a Favorite Group, or play).
@@ -121,6 +123,7 @@ The dedicated Sports Hub organizes live games, upcoming matchups, and sports cha
 - Choose between the same three browse layouts (**Sidebar Grid**, **Spotlight Grid**, or **Cinematic Rows**) using the top-right **View** button or **Settings > Movies & Series Layout**.
 - Choose All Series or a provider series category on the left sidebar (or Categories picker). Press Back while filtered to a category to return quickly to All Series.
 - Sort by **Newest** (default), **A–Z**, **Rating**, or **Watched**.
+- Series refresh automatically in the background based on your **Movies & Series Auto-Refresh** setting (default 12 hours), and missing or placeholder episode descriptions (such as bare `S01E01` labels) and artwork are filled automatically when available.
 - Highlighting any show updates the top preview bar with its rating, year, category, and watch progress.
 - Select a series to open the redesigned **Series Details** screen (seasons and episodes are focused by default rather than Add Favorite).
 - Hold OK on a series to open its action menu (add/remove Favorites or add to a Favorite Group).
@@ -201,14 +204,16 @@ Live TV playback includes a Live Menu with:
 
 - Choose a 2, 3, 4, 5, or 6-tile layout.
 - The focused tile provides audio.
-- Select a tile to open its menu.
-- Full Screen opens the focused tile in the normal player.
-- Change Channel opens the channel picker for that tile.
-- Use the channel picker filters and select a replacement channel.
-- Save up to five Multiview Presets.
-- Select a saved preset to load it.
-- Delete Latest removes the most recent preset.
-- Refresh reloads the Multiview channels.
+- Select **Fill Live Games** to automatically populate empty tiles (or refresh all tiles) with top live sports feeds in one click.
+- Select a tile to open its menu (Full Screen, Change Channel, or Clear Tile).
+- The redesigned **Channel Picker** offers four fast tabs:
+  - **Sports**: mirrors Sports Hub with Live Now games, live scores, league tabs, and watchable broadcast feeds so you can quickly add games into tiles.
+  - **Favorites**: browse your Favorites and Favorite Groups.
+  - **Categories**: browse all categories, including **Local Channels** and per-state **`Local • <State>`** filters.
+  - **Search**: search across all live channels by name.
+- When filling empty tiles, the picker automatically advances to the next open tile so you can fill a 2–6 screen grid without reopening the picker each time.
+- Save up to five Multiview Presets, load any saved preset, or remove presets anytime.
+- Refresh reloads the Multiview channels and live sports data.
 - A saved-preset confirmation appears briefly after saving.
 
 ## Accounts and Profiles
@@ -280,6 +285,8 @@ Choose which Favorite Group appears as a Home screen row.
 - Live Output Format: Auto, TS, or HLS.
 - Playback Server: choose an available provider server.
 - EPG Days to Load: 1, 2, or 3 days.
+- Movies & Series Auto-Refresh: choose how often Movies and Series refresh automatically (**6**, **12**, **18**, or **24 Hours**; default 12 Hours).
+- Live TV & Sports Auto-Refresh: choose how often Live TV and Sports channels refresh automatically (**2**, **4**, **6**, or **12 Hours**; default 6 Hours), plus a **Refresh Live Channels Now** button.
 - Player Overlay Timeout: 3, 5, 8, or 10 seconds.
 - Auto-Resume Playback for movies and series.
 - Auto-Play Next Episode.
@@ -336,6 +343,18 @@ Diagnostics can show:
 - Buffer state, codec, resolution, bitrate, and dropped frames.
 - Playback failure history.
 - Provider health checks for Live TV, Movies, and Series APIs.
+
+### v2.0.2 changes
+
+- **Local Channels organized by US State:** Unified all US local broadcast categories (ABC, CBS, FOX, NBC, CW, PBS, MyNetworkTV) into **`Local Channels`** with a D-pad-friendly **State Picker Bar** (`All`, `AL`–`WY`, `DC`, `Other`) in Live TV and TV Guide, per-state **`Local • <State>`** filters in Multi-View, and remembered home-state selection. Uses station callsign disambiguation for duplicate city names (Charleston, Portland, Springfield, Albany, Columbus, Rochester, Jackson, Lafayette, Greenville, Washington, Lexington, Florence, etc.) plus 250+ US TV market mappings.
+- **Sports-first Multi-View channel picker:** Added dedicated **Sports**, **Favorites**, **Categories**, and **Search** tabs inside the Multi-View picker, plus 1-click **Fill Live Games** and automatic progression across empty tiles.
+- **Configurable Auto-Refresh intervals:** Added **Movies & Series Auto-Refresh** (`6`, `12`, `18`, `24 Hours`) and **Live TV & Sports Auto-Refresh** (`2`, `4`, `6`, `12 Hours`) in Settings along with **Refresh Live Channels Now**, so new movies, series, and live channels appear automatically without needing manual refreshes.
+- **Richer artwork & plot descriptions:** Automatically fills missing or placeholder movie/series/episode descriptions (such as bare `S01E01` labels) and missing posters/backdrops from public metadata sources, and automatically fails over broken provider artwork URLs across alternate panel hosts.
+
+### v2.0.1 changes
+
+- Fixed intermittent SQLite database lock crashes (`SQLITE_BUSY`) when opening Sports and selecting live channels while catalog refresh, EPG updates, and background cloud sync ran simultaneously.
+- Unified the SQLite database and app container into a single shared process instance with a 30-second WAL busy timeout and chunked XMLTV guide writes.
 
 ### v2.0.0 changes
 
